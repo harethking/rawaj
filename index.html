@@ -652,6 +652,117 @@ body:has(#storefront.open) .sup-btn, body:has(#storefront.open) .sup-panel{displ
 .toast.show{display:block}
 .toast.bad{background:var(--bad);color:#fff}
 
+/* Settings / admin tabs */
+.tabbar{position:sticky;top:59px;z-index:6;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:8px 16px;background:var(--bg)}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 15px;font-size:14px;white-space:nowrap}
+.tabbar button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);font-weight:600}
+.tabbar button b{margin:0 6px 0;font-weight:600;opacity:.75}
+.admin-wrap .tabbar{position:static}
+body.admin-mode .sup-btn,body.admin-mode .sup-panel{display:none}
+nav.bottom button{min-width:0}
+nav.bottom button svg{width:40px;padding:3px 8px}
+.group-t{font-size:14px;font-weight:600;margin:18px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+.kind{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--sunk);color:var(--muted)}
+.kind svg{width:19px;height:19px}
+
+/* Theme picker */
+.tpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:640px){.tpick{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tcard{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:8px 8px 10px;text-align:start;display:flex;flex-direction:column;gap:8px}
+.tcard[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand)}
+.tcard b{font-size:14px;font-weight:600;padding:0 4px;display:flex;justify-content:space-between;align-items:center}
+.tcard b svg{width:18px;height:18px;color:var(--brand)}
+.tcard small{padding:0 4px;color:var(--muted);font-size:12px;line-height:1.5;margin-top:-6px}
+.tmini{display:block;border-radius:10px;overflow:hidden;padding:8px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.tmini i{display:block}
+.tm-h{height:30px;border-radius:7px;background:var(--brand);margin-bottom:7px}
+.tm-g{display:grid !important;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.tm-g i{height:32px;border-radius:6px;background:var(--surface);border:1px solid var(--line)}
+.lpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lpick button{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13.5px}
+.lpick button[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand);font-weight:600}
+.lpick svg{width:30px;height:30px;color:var(--brand)}
+
+/* ---- Storefront themes. "classic" is the original look and follows the visitor's light/dark setting. ---- */
+body[data-sft="minimal"] :is(.sf,#sheet),body[data-sft="warm"] :is(.sf,#sheet),body[data-sft="bold"] :is(.sf,#sheet),body[data-sft="luxe"] :is(.sf,#sheet),
+.tmini[data-t="minimal"],.tmini[data-t="warm"],.tmini[data-t="bold"],.tmini[data-t="luxe"]{
+  --bad:#b91c1c;--good:#15803d;--warn:#b45309;--brand-soft:color-mix(in srgb,var(--brand) 12%,var(--surface));--accent:color-mix(in srgb,var(--brand) 70%,var(--ink));
+  --shadow-sm:0 1px 2px rgba(16,24,28,.06);--shadow-md:0 10px 24px -12px rgba(16,24,28,.2);color-scheme:light;color:var(--ink)}
+body[data-sft="minimal"] :is(.sf,#sheet),.tmini[data-t="minimal"]{--bg:#ffffff;--surface:#ffffff;--sunk:#f4f4f3;--line:#ebebe9;--line-strong:#cfcfcc;--ink:#171717;--muted:#666663;--faint:#8c8c88}
+body[data-sft="warm"] :is(.sf,#sheet),.tmini[data-t="warm"]{--bg:#f9f0e6;--surface:#fffaf3;--sunk:#f4e8da;--line:#ecdcc9;--line-strong:#d8c2a8;--ink:#3a2a1d;--muted:#7a6350;--faint:#a08a75}
+body[data-sft="bold"] :is(.sf,#sheet),.tmini[data-t="bold"]{--bg:color-mix(in srgb,var(--brand) 9%,#ffffff);--surface:#ffffff;--sunk:#f3f3f3;--line:#111111;--line-strong:#111111;--ink:#111111;--muted:#4a4a4a;--faint:#767676}
+body[data-sft="luxe"] :is(.sf,#sheet),.tmini[data-t="luxe"]{--bg:#f6f4ef;--surface:#fdfcf9;--sunk:#efece4;--line:#ddd7c9;--line-strong:#bfb59f;--ink:#1f1c16;--muted:#6d6657;--faint:#938b79}
+body[data-sft="noir"] :is(.sf,#sheet),.tmini[data-t="noir"]{--bg:#0d0d10;--surface:#17171c;--sunk:#202027;--line:#2a2a33;--line-strong:#444450;--ink:#f3f2ef;--muted:#a9a8b0;--faint:#7d7c86;
+  --bad:#ff8a8a;--good:#5fd18a;--warn:#f2b25c;--brand-soft:color-mix(in srgb,var(--brand) 28%,var(--surface));--accent:color-mix(in srgb,var(--brand) 45%,#ffffff);
+  --shadow-sm:none;--shadow-md:0 18px 40px -18px #000;color-scheme:dark;color:var(--ink)}
+/* هادئ: لا بطاقات ولا ظلال، الصورة هي البطل */
+[data-sft="minimal"] .sf-hero{background:none;color:var(--ink);box-shadow:none;border-radius:0;padding:26px 0 20px;border-bottom:1px solid var(--line)}
+[data-sft="minimal"] .sf-hero::after{display:none}
+[data-sft="minimal"] .sf-logo{background:var(--sunk);box-shadow:none}
+[data-sft="minimal"] :is(.sf-perks span,a.sf-pill,.sf-soc){background:var(--sunk);color:var(--ink);border-color:transparent}
+[data-sft="minimal"] .sf-card{border:0;border-radius:0;background:none}
+[data-sft="minimal"] .sf-card .pic{border-radius:10px}
+[data-sft="minimal"] .sf-card-body{padding:10px 2px 14px}
+[data-sft="minimal"] .sf-add{background:var(--ink);color:#fff;border-radius:50%}
+[data-sft="minimal"] .sf-sec-head h2::before{display:none}
+/* دافئ: زوايا كبيرة وناعمة */
+[data-sft="warm"] .sf-hero{border-radius:34px;padding:26px 22px 24px}
+[data-sft="warm"] .sf-logo{border-radius:50%}
+[data-sft="warm"] .sf-card{border-radius:26px;padding:8px}
+[data-sft="warm"] .sf-card .pic{border-radius:20px}
+[data-sft="warm"] .sf-card-body{padding:10px 6px 6px}
+[data-sft="warm"] .sf-add{border-radius:50%}
+[data-sft="warm"] .sf-cat .sf-cat-pic{border-radius:50%}
+/* جريء: حدود سوداء وظل صلب */
+[data-sft="bold"] .sf-hero{border-radius:0;margin:0;background:var(--brand);box-shadow:none;border-bottom:3px solid #111}
+[data-sft="bold"] .sf-hero::after{display:none}
+[data-sft="bold"] .sf-hero h1{font-size:28px}
+[data-sft="bold"] .sf-logo{border-radius:0;box-shadow:none;border:3px solid #111}
+[data-sft="bold"] .sf-card{border:2px solid #111;border-radius:6px;box-shadow:4px 4px 0 #111}
+[data-sft="bold"] .sf-card .pic{border-bottom:2px solid #111}
+[data-sft="bold"] .sf-card-name{font-weight:600}
+[data-sft="bold"] :is(.sf-add,.sf-tabs button,.sf-search input,.sf-cartbar button){border-radius:6px;border:2px solid #111;box-shadow:none}
+[data-sft="bold"] .sf-cat .sf-cat-pic{border-radius:6px;border:2px solid #111;outline:0}
+[data-sft="bold"] .sf-sec-head h2{font-size:21px}
+/* أنيق: وسط الصفحة وخط كلاسيكي */
+[data-sft="luxe"] .sf-hero{background:none;color:var(--ink);box-shadow:none;border-radius:0;text-align:center;padding:30px 0 22px}
+[data-sft="luxe"] .sf-hero::after{display:none}
+[data-sft="luxe"] .sf-hero-in{flex-direction:column;gap:10px}
+[data-sft="luxe"] .sf-logo{width:84px;height:84px;border-radius:50%;background:var(--brand);color:#fff;box-shadow:0 0 0 1px var(--surface),0 0 0 2px var(--line-strong)}
+[data-sft="luxe"] :is(.sf-hero h1,.sf-sec-head h2,.sf-cats-head){font-family:"Amiri","Readex Pro",serif;font-weight:700}
+[data-sft="luxe"] .sf-hero h1{font-size:34px}
+[data-sft="luxe"] .sf-sec-head h2{font-size:24px}
+[data-sft="luxe"] .sf-sec-head h2::before{display:none}
+[data-sft="luxe"] :is(.sf-perks,.sf-socials){justify-content:center}
+[data-sft="luxe"] :is(.sf-perks span,a.sf-pill,.sf-soc){background:none;color:var(--ink);border:1px solid var(--line-strong)}
+[data-sft="luxe"] .sf-card{border-radius:3px;box-shadow:none}
+[data-sft="luxe"] :is(.sf-add,.sf-tabs button,.sf-search input){border-radius:3px}
+[data-sft="luxe"] .sf-cat .sf-cat-pic{border-radius:50%}
+/* ليلي */
+[data-sft="noir"] .sf-hero{background:radial-gradient(120% 160% at 100% 0,color-mix(in srgb,var(--brand) 75%,#000),#17171c 70%);border:1px solid var(--line)}
+[data-sft="noir"] .sf-card{border-radius:14px}
+
+/* Product layout: grid (default), list, large */
+.sf[data-layout="list"] .sf-grid{grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.sf[data-layout="list"] .sf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sf[data-layout="list"] .sf-card{flex-direction:row;align-items:stretch}
+.sf[data-layout="list"] .sf-card-media{width:112px;flex:none}
+.sf[data-layout="list"] .sf-card-body{min-width:0}
+.sf[data-layout="list"] .sf-card-name{min-height:0}
+.sf[data-layout="large"] .sf-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+@media (min-width:560px){.sf[data-layout="large"] .sf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){.sf[data-layout="large"] .sf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sf[data-layout="large"] .sf-card-name{font-size:17px;min-height:0}
+.sf[data-layout="large"] .sf-card-price{font-size:17px}
+.sf[data-layout="large"] .sf-add{width:44px;height:44px}
+.sf-card-media{position:relative}
+.sf-off{position:absolute;top:8px;inset-inline-start:8px;z-index:1;background:#b91c1c;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;pointer-events:none}
+.sf-card[hidden]{display:none !important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .auth{background:var(--bg)}:root:not([data-theme="light"]) .auth-brand h1{color:var(--ink)}}
+:root[data-theme="dark"] .auth{background:var(--bg)}
+:root[data-theme="dark"] .auth-brand h1{color:var(--ink)}
+
 /* Print */
 #print{display:none}
 @media print{
@@ -721,6 +832,8 @@ const PHONE_DOMAIN = 'phone.rawaj.app'; // phone numbers sign in as <phone>@phon
 const idToEmail = (id) => (id.includes('@') ? id : `${id}@${PHONE_DOMAIN}`);
 const emailToDisplay = (e) => (String(e || '').endsWith('@' + PHONE_DOMAIN) ? e.split('@')[0] : String(e || ''));
 const DAY = 864e5;
+const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } };
 
 const STATUS = {
   new:       { l: 'جديد',         c: 'var(--new)' },
@@ -842,7 +955,7 @@ const moneyText = (n) => `${Math.round(n).toLocaleString('en-US')} د.ع`;
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-3);
 const icon = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
 const badge = (s) => `<span class="badge" style="--c:${STATUS[s].c}">${STATUS[s].l}</span>`;
-const normPhone = (p) => String(p || '').replace(/[\s-]/g, '').replace(/^\+964/, '0');
+const normPhone = (p) => String(p || '').replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s-]/g, '').replace(/^(\+|00)?9640?(?=7)/, '0');
 const validPhone = (p) => /^07[0-9]{9}$/.test(normPhone(p));
 
 function ago(ts) {
@@ -959,6 +1072,58 @@ async function uniqueSlug() {
   }
   return randSlug(5);
 }
+/* One store per phone, email and device. The server decides; these only ask and explain. */
+function deviceId() {
+  const RE = /^[a-z0-9]{24,40}$/;
+  let d = lsGet('rawaj-device', null);
+  if (!RE.test(d || '')) d = (document.cookie.match(/(?:^|; )rawaj_device=([a-z0-9]{24,40})/) || [])[1];
+  if (!RE.test(d || '')) d = Array.from(crypto.getRandomValues(new Uint8Array(30)), (b) => (b % 36).toString(36)).join('');
+  lsSet('rawaj-device', d);
+  document.cookie = `rawaj_device=${d}; max-age=63072000; path=/; SameSite=Lax`;
+  return d;
+}
+const BLOCK_ERRORS = {
+  PHONE_REQUIRED: 'اكتب رقم هاتف المتجر: 11 رقماً يبدأ بـ 07',
+  PHONE_USED: 'هذا الرقم مسجّل لمتجر آخر. كل رقم يفتح متجراً واحداً فقط',
+  EMAIL_USED: 'هذا البريد مسجّل لمتجر آخر. كل بريد يفتح متجراً واحداً فقط',
+  DEVICE_USED: 'انفتح متجر من هذا الجهاز من قبل. كل جهاز يفتح متجراً واحداً فقط',
+  COOLDOWN: 'المتجر السابق بهذه البيانات محذوف، وتقدر تفتح متجراً جديداً',
+  BANNED: 'هذا الحساب محظور من إنشاء المتاجر',
+  SLUG_HELD: 'هذا الرابط محجوز حالياً، اختر رابطاً غيره',
+};
+function blockMsg(code, until) {
+  const m = BLOCK_ERRORS[code];
+  if (!m) return null;
+  const at = until ? Date.parse(until) : NaN;
+  if (code === 'COOLDOWN') return `${m} ${at ? 'بعد ' + dateText(at) : 'بعد أسبوع من الحذف'}. إذا عندك سبب، راسل الإدارة: ${ADMIN_PHONE}`;
+  if (code === 'BANNED') return `${m}${at ? ' حتى ' + dateText(at) : ''}. راسل الإدارة: ${ADMIN_PHONE}`;
+  if (/_USED$/.test(code)) return `${m}. سجّل الدخول لمتجرك، أو راسل الإدارة: ${ADMIN_PHONE}`;
+  return m;
+}
+const storeErr = (e, other) => blockMsg(String((e && e.message) || ''), e && e.details) || other;
+const pendingPhone = () => { const p = lsGet('rawaj-pending-phone', ''); const u = currentUser(); return validPhone(p) ? normPhone(p) : u && validPhone(u.email) ? normPhone(u.email) : ''; };
+
+/* Storefront looks, chosen by the owner in Settings › المظهر. */
+const THEMES = [
+  { k: 'classic', l: 'كلاسيك', d: 'الشكل الأساسي، يناسب كل المتاجر' },
+  { k: 'minimal', l: 'هادئ', d: 'أبيض ونظيف، الصورة أولاً' },
+  { k: 'warm', l: 'دافئ', d: 'ألوان ترابية وزوايا ناعمة' },
+  { k: 'bold', l: 'جريء', d: 'حدود سوداء وألوان قوية' },
+  { k: 'luxe', l: 'أنيق', d: 'خط كلاسيكي، للعطور والمجوهرات' },
+  { k: 'noir', l: 'ليلي', d: 'خلفية داكنة فخمة' },
+];
+const LAYOUTS = [
+  { k: 'grid', l: 'شبكة', i: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>' },
+  { k: 'list', l: 'قائمة', i: '<rect x="14" y="4" width="6" height="6" rx="1.5"/><path d="M4 6h7M4 9h4"/><rect x="14" y="14" width="6" height="6" rx="1.5"/><path d="M4 16h7M4 19h4"/>' },
+  { k: 'large', l: 'صور كبيرة', i: '<rect x="4" y="3" width="16" height="13" rx="2"/><path d="M4 20h10"/>' },
+];
+const themeOf = (s) => (THEMES.some((t) => t.k === s.theme) ? s.theme : 'classic');
+const layoutOf = (s) => (LAYOUTS.some((t) => t.k === s.layout) ? s.layout : 'grid');
+/* Light/dark for the dashboard, kept on this device. */
+const MODES = { auto: 'تلقائي', light: 'فاتح', dark: 'داكن' };
+const modeNow = () => { const m = lsGet('rawaj-mode', 'auto'); return MODES[m] ? m : 'auto'; };
+function applyMode() { const m = modeNow(); if (m === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = m; }
+
 const currentUser = () => (state.session ? state.users.find((u) => u.id === state.session) : null);
 
 /* ---------------- images (Supabase Storage, bucket store-images) ----------------
@@ -1072,7 +1237,7 @@ function freshState() {
   return { users: [], stores: [], audit: [], session: null, adminAs: null, role: 'owner', view: 'home', orderFilter: 'all', q: '', pq: '', cq: '', aq: '', af: 'all', aLimit: 50, accTab: 'pl', whTab: 'stock', whFilter: 'all', wq: '', month: null };
 }
 let state = freshState();
-const UI_FIELDS = ['role', 'view', 'orderFilter', 'accTab', 'whTab', 'whFilter'];
+const UI_FIELDS = ['role', 'view', 'setTab', 'adTab', 'orderFilter', 'accTab', 'whTab', 'whFilter'];
 function loadUI() {
   try { const ui = JSON.parse(localStorage.getItem(UI_KEY) || '{}'); for (const k of UI_FIELDS) if (ui[k] != null) state[k] = ui[k]; } catch (e) { /* ignore */ }
   if (!ROLES[state.role]) state.role = 'owner';
@@ -1100,7 +1265,7 @@ function fromRow(r) {
 }
 
 // Changes are saved to the server shortly after each edit. `version` prevents two devices overwriting each other.
-let syncTimer = null, syncing = false, syncAgain = false;
+let syncTimer = null, syncing = false, syncAgain = false, saveRefused = false;
 function save() { saveUI(); clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 600); }
 function hasPending() { const s = store(); return !!s && (syncing || fingerprint(s) !== s._synced); }
 function setSync(st) {
@@ -1128,7 +1293,13 @@ async function syncNow() {
     setSync('error');
     const msg = String((e && (e.message || e.code)) || '');
     if (msg.includes('STORE_SUSPENDED')) { s.status = 'suspended'; render(); return; }
-    if (e && e.code === '23505') { toast('اسم الرابط مستخدم من متجر آخر، اختر اسماً غيره', true); await reloadStore(s.id); return; }
+    if (msg.includes('PHONE_TAKEN') || msg.includes('SLUG_HELD')) { // put back only the refused field, keep the rest
+      const [oldSlug, old] = JSON.parse(s._synced);
+      if (msg.includes('PHONE_TAKEN')) { s.phone = old.phone || ''; toast('هذا الرقم مسجّل لمتجر آخر، رجّعنا رقمك السابق', true); }
+      else { s.slug = oldSlug; toast(BLOCK_ERRORS.SLUG_HELD, true); }
+      saveRefused = true; render(); save(); return;
+    }
+    if (e && e.code === '23505') { saveRefused = true; toast('اسم الرابط مستخدم من متجر آخر، اختر اسماً غيره', true); await reloadStore(s.id); return; }
     toast('تعذّر الحفظ، تحقق من الإنترنت. سنعيد المحاولة تلقائياً', true);
     clearTimeout(syncTimer);
     syncTimer = setTimeout(syncNow, 5000);
@@ -1226,7 +1397,7 @@ async function loadAccount(user) {
   state.users = [me]; state.stores = []; state.audit = []; state.session = me.id; state.adminAs = null;
   const { data: mine, error } = await sb.from('stores').select('*').eq('owner_id', user.id).maybeSingle();
   if (error) throw error;
-  if (mine) { const s = fromRow(mine); state.stores.push(s); me.storeId = s.id; }
+  if (mine) { const s = fromRow(mine); state.stores.push(s); me.storeId = s.id; if (!me.isAdmin) sb.rpc('touch_device', { p_device: deviceId() }).then(() => {}, () => {}); }
   else if (!me.isAdmin) {
     const { data: mem } = await sb.from('store_members').select('store_id,role').eq('user_id', user.id).maybeSingle();
     if (mem) {
@@ -1238,11 +1409,12 @@ async function loadAccount(user) {
 }
 async function loadAdminData() {
   const me = currentUser();
-  const [st, pr, au, cd] = await Promise.all([
+  const [st, pr, au, cd, bl] = await Promise.all([
     sb.from('stores').select('*').order('created_at', { ascending: false }),
     sb.from('profiles').select('id,name,email,is_admin'),
     sb.from('admin_audit').select('*').order('at', { ascending: false }).limit(50),
     sb.from('sub_codes').select('code,months,tier,redeemed_at').order('created_at', { ascending: true }),
+    sb.rpc('admin_blocks'),
   ]);
   if (st.error) throw st.error;
   const stores = (st.data || []).map(fromRow);
@@ -1250,20 +1422,23 @@ async function loadAdminData() {
   state.stores = stores;
   state.users = (pr.data || []).map((p) => ({ id: p.id, name: p.name, email: emailToDisplay(p.email), isAdmin: p.is_admin, storeId: byOwner.get(p.id) || null }));
   if (!state.users.some((u) => u.id === me.id)) state.users.push(me);
+  state.blocks = bl && bl.data ? bl.data : null;
   state.codes = cd && cd.data ? cd.data : null; // null: codes not installed in the database yet
   state.audit = (au.data || []).map((a) => ({ at: Date.parse(a.at), action: a.action, store: a.store_name || '', detail: a.detail || '' }));
 }
-async function createStore(name) {
+async function createStore(name, phone) {
   const me = currentUser();
   for (let attempt = 0; attempt < 3; attempt++) {
     const slug = await uniqueSlug(name);
     const data = emptyStore(name);
-    if (validPhone(me.email)) data.phone = normPhone(me.email); // registered with a phone: orders go to that WhatsApp
+    data.phone = phone ? normPhone(phone) : pendingPhone(); // customer orders go to this WhatsApp
+    data._device = deviceId(); // removed by the server before saving
     const { data: row, error } = await sb.from('stores').insert({ owner_id: me.id, slug, data }).select('*').single();
     if (!error) {
       const s = fromRow(row);
       state.stores.push(s);
       me.storeId = s.id;
+      lsSet('rawaj-pending-phone', '');
       return s;
     }
     if (error.code === '23505' && String(error.message).includes('owner_id')) { await loadAccount((await sb.auth.getUser()).data.user); return store(); }
@@ -1493,7 +1668,7 @@ function renderChrome() {
   $('#storeName').textContent = s.name;
   $('#storeSub').textContent = `${currentUser().name} · ${ROLES[state.role].l}`;
   $('#roleSelect').value = state.role;
-  $('#roleSelect').hidden = isStaff();
+  $('#roleSelect').hidden = isStaff() || state.role === 'owner';
   const allowed = NAV.filter((n) => can(n.id));
   const btn = (n) => `<button type="button" data-nav="${esc(n.id)}" ${state.view === n.id ? 'aria-current="page"' : ''}>${icon(n.id)}<span>${n.l}</span>${n.pro ? `<i class="pro-tag">${n.tag || 'برو'}</i>` : ''}</button>`;
   $('#sideNav').innerHTML = allowed.map(btn).join('');
@@ -1536,6 +1711,7 @@ function render() {
   if (state.view === 'settings' && !isStaff()) { fillReferrals(s0).catch(() => {}); fillWaseet(s0).catch(() => {}); fillStaff(s0).catch(() => {}); }
   if (state.view === 'orders') wsAutoSync(s0).catch(() => {});
   if (changed) { v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter'); }
+  tabIntoView('#view');
   const fab = $('.fab');
   if (fab) fab.blur();
 }
@@ -1606,7 +1782,8 @@ function renderAuth() {
     <form class="panel" id="authForm" novalidate>
       ${reg ? `
         <div class="field"><label for="aName">اسمك</label><input class="input" id="aName" maxlength="80" autocomplete="name"></div>
-        ${joining ? '' : '<div class="field"><label for="aStore">اسم متجرك</label><input class="input" id="aStore" maxlength="80" placeholder="مثال: عطور الأنبار"></div>'}
+        ${joining ? '' : `<div class="field"><label for="aStore">اسم متجرك</label><input class="input" id="aStore" maxlength="80" placeholder="مثال: عطور الأنبار"></div>
+        <div class="field"><label for="aPhone">رقم هاتف المتجر (واتساب)</label><input class="input num" id="aPhone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="07XXXXXXXXX" style="text-align:right"><small class="sub">توصلك عليه طلبات الزبائن. كل رقم يفتح متجراً واحداً.</small></div>`}
         ${pendingRef() && !joining ? `<div class="hint ref-hint" style="margin:0 0 12px">جيت من رابط دعوة 🎁 ضع رابط صفحة متجرك على انستغرام أو فيسبوك أو تيك توك، نتحقق منها حتى تنحسب الدعوة لصاحبها.</div>
         <div class="field"><label for="aSocial">رابط صفحتك (انستغرام / فيسبوك / تيك توك)</label><input class="input" id="aSocial" maxlength="200" dir="ltr" style="text-align:left" placeholder="instagram.com/your.shop" autocapitalize="off" spellcheck="false"></div>` : ''}
         ${joining ? '' : `<div class="hint" style="margin:0 0 12px">متجرك الجديد يحصل على <b>شهر كامل مجاناً</b>، وبعدها نسخة عادي <b class="num">${fmtPrice(PRICES.basic.m)}</b> د.ع أو برو <b class="num">${fmtPrice(PRICES.pro.m)}</b> د.ع شهرياً.</div>`}` : ''}
@@ -1704,7 +1881,7 @@ function renderSignupCode(email, storeName) {
     let res = await sb.auth.verifyOtp({ email, token, type: 'signup' });
     if (res.error) res = await sb.auth.verifyOtp({ email, token, type: 'email' });
     if (res.error || !res.data.session) return showErr(otpError(res.error));
-    try { await loadAccount(res.data.user); if (!store() && !pendingJoin() && storeName) await createStore(storeName); localStorage.removeItem('rawaj-pending-store'); } catch (err) { return showErr('تأكد الحساب لكن تعذّر إنشاء المتجر. سجّل الدخول لإكماله'); }
+    try { await loadAccount(res.data.user); if (!store() && !pendingJoin() && storeName) await createStore(storeName); localStorage.removeItem('rawaj-pending-store'); } catch (err) { return showErr(storeErr(err, 'تأكد الحساب لكن تعذّر إنشاء المتجر. سجّل الدخول لإكماله')); }
     await applyPendingReferral().catch(() => {});
     afterSignIn('home');
     welcomeSheet();
@@ -1820,6 +1997,8 @@ async function onAuthSubmit(e) {
     const joining = !!pendingJoin();
     if (!name) return showErr('اكتب اسمك');
     if (!storeName && !joining) return showErr('اكتب اسم متجرك');
+    const phone = $('#aPhone') ? $('#aPhone').value.trim() : '';
+    if (!joining && !validPhone(phone)) return showErr(BLOCK_ERRORS.PHONE_REQUIRED);
     if (!id) return showErr('اكتب بريداً صحيحاً أو رقم هاتف من 11 رقماً يبدأ بـ 07');
     if (pw.length < 8 || !/[A-Za-z\u0600-\u06FF]/.test(pw) || !/[0-9]/.test(pw)) return showErr('كلمة المرور 8 أحرف على الأقل، وبيها حروف وأرقام');
     const socialEl = $('#aSocial');
@@ -1829,6 +2008,12 @@ async function onAuthSubmit(e) {
       try { localStorage.setItem('rawaj-ref-social', soc); } catch (err) { /* ignore */ }
     }
     btn.disabled = true; btn.textContent = joining ? 'جارِ إنشاء حسابك…' : 'جارِ إنشاء متجرك…';
+    if (!joining) {
+      const { data: can1, error: canErr } = await sb.rpc('can_create_store', { p_login: idToEmail(id), p_phone: normPhone(phone), p_device: deviceId() });
+      if (canErr) return showErr('تعذّر الاتصال، تحقق من الإنترنت وحاول مجدداً');
+      if (!can1.ok) return showErr(blockMsg(can1.error, can1.until) || 'تعذّر إنشاء المتجر');
+      lsSet('rawaj-pending-phone', normPhone(phone));
+    }
     const { data, error } = await sb.auth.signUp({ email: idToEmail(id), password: pw, options: { data: { name } } });
     if (error) return showErr(authError(error));
     if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) return showErr('هذا الحساب مسجّل مسبقاً، سجّل الدخول بدلاً من ذلك');
@@ -1851,7 +2036,7 @@ async function onAuthSubmit(e) {
       </div>`;
       return;
     }
-    try { await loadAccount(data.user); if (!store() && !joining) await createStore(storeName); } catch (err) { return showErr('أُنشئ الحساب لكن تعذّر إنشاء المتجر. سجّل الدخول لإكماله'); }
+    try { await loadAccount(data.user); if (!store() && !joining) await createStore(storeName); } catch (err) { return showErr(storeErr(err, 'أُنشئ الحساب لكن تعذّر إنشاء المتجر. سجّل الدخول لإكماله')); }
     await applyPendingReferral().catch(() => {});
     afterSignIn('home');
     welcomeSheet();
@@ -1911,6 +2096,7 @@ function renderNoStore() {
       <h2 style="margin-top:0">أنشئ متجرك</h2>
       <p class="sub">حسابك جاهز. اكتب اسم متجرك لنبدأ، ومعه شهر كامل مجاناً.</p>
       <div class="field"><label for="nsStoreName">اسم المتجر</label><input class="input" id="nsStoreName" maxlength="80"></div>
+      <div class="field"><label for="nsPhone">رقم هاتف المتجر (واتساب)</label><input class="input num" id="nsPhone" type="tel" inputmode="tel" maxlength="20" placeholder="07XXXXXXXXX" value="${esc(pendingPhone())}" style="text-align:right"><small class="sub">توصلك عليه طلبات الزبائن. كل رقم يفتح متجراً واحداً.</small></div>
       <div id="nsErr" class="err" hidden></div>
       <button class="btn primary block" type="submit" id="nsBtn">إنشاء المتجر</button>
     </form>
@@ -1921,9 +2107,13 @@ function renderNoStore() {
     const name = $('#nsStoreName').value.trim();
     const errEl = $('#nsErr');
     if (!name) { errEl.textContent = 'اكتب اسم المتجر'; errEl.hidden = false; return; }
+    const phone = $('#nsPhone').value.trim();
+    if (!validPhone(phone)) { errEl.textContent = BLOCK_ERRORS.PHONE_REQUIRED; errEl.hidden = false; return; }
     $('#nsBtn').disabled = true;
-    try { await createStore(name); await applyPendingReferral().catch(() => {}); afterSignIn('home'); welcomeSheet(); }
-    catch (err) { errEl.textContent = 'تعذّر إنشاء المتجر، تحقق من الإنترنت وحاول مجدداً'; errEl.hidden = false; $('#nsBtn').disabled = false; }
+    const chk = await sb.rpc('can_create_store', { p_login: '', p_phone: normPhone(phone), p_device: deviceId() });
+    if (chk.data && !chk.data.ok) { errEl.textContent = blockMsg(chk.data.error, chk.data.until) || 'تعذّر إنشاء المتجر'; errEl.hidden = false; $('#nsBtn').disabled = false; return; }
+    try { await createStore(name, phone); await applyPendingReferral().catch(() => {}); afterSignIn('home'); welcomeSheet(); }
+    catch (err) { errEl.textContent = storeErr(err, 'تعذّر إنشاء المتجر، تحقق من الإنترنت وحاول مجدداً'); errEl.hidden = false; $('#nsBtn').disabled = false; }
   });
 }
 function renderLoading() {
@@ -1962,6 +2152,7 @@ function renderAdmin() {
   const mrr = paid.reduce((t, s) => { const p = PLANS[planOf(s)]; return t + (p.perYear ? p.price / 12 : p.price); }, 0);
   const newWeek = all.filter((s) => s.createdAt > now - 7 * DAY).length;
 
+  const tab = ['home', 'stores', 'blocks', 'growth', 'log'].includes(state.adTab) ? state.adTab : 'home';
   const f = state.af || 'all';
   const q = (state.aq || '').trim().toLowerCase();
   const filters = {
@@ -1989,7 +2180,8 @@ function renderAdmin() {
     <button class="btn" type="button" data-act="admin-refresh">تحديث</button>
     <button class="btn" type="button" data-act="logout">خروج</button></div>
   <div class="admin-wrap">
-    <dl class="money" style="margin-top:0">
+    ${tabBar('adtab', tab, [['home', 'نظرة عامة'], ['stores', 'المتاجر', all.length], ['blocks', 'الحظر', state.blocks ? state.blocks.blocks.length + state.blocks.slugs.length : 0], ['growth', 'الدعوات والرموز', all.filter((x) => x.refStatus === 'pending').length], ['log', 'السجل']], 'أقسام الإدارة')}
+    ${tab !== 'home' ? '' : `<dl class="money" style="margin-top:0">
       <div><dt>المتاجر</dt><dd><span class="num">${all.length}</span> <span class="sub">(+${newWeek} هذا الأسبوع)</span></dd></div>
       <div class="${suspended ? 'neg' : ''}"><dt>معلّقة</dt><dd><span class="num">${suspended}</span></dd></div>
       <div><dt>اشتراكات مدفوعة</dt><dd><span class="num">${paid.length}</span></dd></div>
@@ -2004,8 +2196,8 @@ function renderAdmin() {
       return ex.length ? `<h2>اشتراكات منتهية <span class="sub">(<span class="num">${ex.length}</span>)</span></h2><div class="list">${ex.map((x) => `<div class="item"><div class="exp-counter"><b class="num">${daysSince(x.planEnds)}</b><span>يوم</span></div>
         <div class="grow"><div class="trunc"><b>${esc(x.name)}</b></div><div class="meta">انتهى ${dateText(x.planEnds)} · ${(PLANS[x.plan] || PLANS.trial).l}</div></div>
         ${validPhone(x.phone || '') ? `<a class="btn" href="https://wa.me/964${normPhone(x.phone).slice(1)}?text=${encodeURIComponent(`مرحباً، اشتراك متجر «${x.name}» على رواج انتهى قبل ${daysSince(x.planEnds)} يوم. جدّده حتى يرجع متجرك يشتغل بكل الميزات.`)}" target="_blank" rel="noopener">${icon('chat')} تذكير</a>` : ''}
-        <button class="btn" type="button" data-astore="${esc(x.id)}">إدارة</button></div>`).join('')}</div>` : ''; })()}
-    <h2>المتاجر</h2>
+        <button class="btn" type="button" data-astore="${esc(x.id)}">إدارة</button></div>`).join('')}</div>` : ''; })()}`}
+    ${tab !== 'stores' ? '' : `
     <div class="search">${icon('search')}<input class="input" id="aq" type="search" placeholder="اسم المتجر، الرابط، اسم المالك أو بريده" value="${esc(state.aq || '')}" aria-label="بحث في المتاجر"></div>
     <div class="chips" role="group" aria-label="تصفية المتاجر">
       ${Object.keys(filters).map((k) => `<button class="chip" type="button" data-af="${esc(k)}" aria-pressed="${f === k}">${labels[k]}<b class="num">${counts[k]}</b></button>`).join('')}
@@ -2022,12 +2214,14 @@ function renderAdmin() {
     ${list.length > limit ? `<button class="btn block" type="button" data-act="admin-more" style="margin-top:10px">عرض المزيد (${list.length - limit} متبقي)</button>` : ''}`
     : '<div class="list"><div class="empty">لا توجد متاجر تطابق البحث.</div></div>'}
 
-    ${state.stores.some((x) => x.refCode) ? adminReferrals() : ''}
-    ${state.codes ? adminCodes() : ''}
-    <h2>سجل عمليات الإدارة</h2>
+`}
+    ${tab === 'blocks' ? adminBlocks() : ''}
+    ${tab === 'growth' ? adminReferrals() + (state.codes ? adminCodes() : '') : ''}
+    ${tab !== 'log' ? '' : `<h2 style="margin-top:0">سجل عمليات الإدارة</h2>
     ${(state.audit || []).length ? `<div class="list">${state.audit.slice(0, 25).map((a) => `<div class="item"><div class="grow"><div>${esc(a.action)}${a.store ? ` — ${esc(a.store)}` : ''}</div>${a.detail ? `<div class="meta">${esc(a.detail)}</div>` : ''}</div><div class="meta">${ago(a.at)}</div></div>`).join('')}</div>`
-      : '<div class="list"><div class="empty">لم تُسجَّل أي عملية بعد.</div></div>'}
+      : '<div class="list"><div class="empty">لم تُسجَّل أي عملية بعد.</div></div>'}`}
   </div>`;
+  tabIntoView('#admin');
 }
 
 async function adminUpdate(s, patch, action, detail) {
@@ -2041,6 +2235,50 @@ async function adminUpdate(s, patch, action, detail) {
   logAdmin(action, s, detail);
   return true;
 }
+/* Blocks: deleted stores (7 days), manual bans, changed links (30 days) and refused sign-ups. */
+const KIND = { email: ['بريد', 'chat'], phone: ['رقم', 'phone'], device: ['جهاز', 'store'] };
+const DENY = { PHONE_USED: 'الرقم مستخدم بمتجر', EMAIL_USED: 'البريد مستخدم بمتجر', DEVICE_USED: 'الجهاز فتح متجراً من قبل', COOLDOWN: 'متجره انحذف قبل أقل من أسبوع', BANNED: 'محظور يدوياً' };
+const untilText = (t) => (t ? `حتى ${dateText(Date.parse(t))}` : 'دائم');
+function adminBlocks() {
+  const b = state.blocks;
+  if (!b) return '<div class="list"><div class="empty">تعذّر تحميل الحظر. اضغط تحديث.</div></div>';
+  const empty = (t) => `<div class="list"><div class="empty">${t}</div></div>`;
+  return `
+  <form class="panel" id="banForm" novalidate>
+    <b>حظر رقم أو بريد من إنشاء المتاجر</b>
+    <div class="row" style="flex-wrap:wrap;margin-top:10px">
+      <input class="input" id="banVal" dir="ltr" maxlength="120" placeholder="07XXXXXXXXX" aria-label="الرقم أو البريد" style="flex:2 1 190px;width:auto">
+      <select class="input" id="banDays" aria-label="مدة الحظر" style="width:auto"><option value="7">أسبوع</option><option value="30">30 يوماً</option><option value="365">سنة</option><option value="">دائم</option></select>
+      <input class="input" id="banNote" maxlength="200" placeholder="السبب (اختياري)" aria-label="السبب" style="flex:2 1 160px;width:auto">
+      <button class="btn danger" type="submit">حظر</button></div>
+    <div id="banErr" class="err" hidden style="margin:8px 0 0"></div>
+    <p class="note" style="margin-bottom:0">الحظر يمنع فتح متجر جديد فقط. إذا عنده متجر حالي يبقى شغال، وتقدر تعلّقه من قسم المتاجر.</p>
+  </form>
+  <h2>محظورون حالياً</h2>
+  ${b.blocks.length ? `<div class="list">${b.blocks.map((x) => `<div class="item"><span class="kind">${icon(KIND[x.kind][1])}</span><div class="grow"><div class="trunc"><span dir="ltr">${x.kind === 'device' ? '' : esc(x.value)}</span>${x.kind === 'device' ? `جهاز صاحب «${esc(x.store || '')}»` : ''}</div>
+    <div class="meta">${x.reason === 'manual' ? `حظر يدوي${x.note ? `: ${esc(x.note)}` : ''}` : `انحذف متجره «${esc(x.store || '')}»`} · ${untilText(x.until)}</div></div>
+    <button class="btn" type="button" data-unblock="${Number(x.id)}">إزالة الحظر</button></div>`).join('')}</div>` : empty('ما كو أحد محظور.')}
+  <h2>روابط محجوزة <span class="sub">(30 يوماً بعد التغيير)</span></h2>
+  ${b.slugs.length ? `<div class="list">${b.slugs.map((x) => `<div class="item"><span class="kind">${icon('link')}</span><div class="grow"><div dir="ltr" style="text-align:right">${esc(x.slug)}</div><div class="meta">كان لمتجر «${esc(x.store || '')}» · ${untilText(x.until)}</div></div>
+    <button class="btn" type="button" data-unslug="${esc(x.slug)}">إتاحة الرابط</button></div>`).join('')}</div>` : empty('ما كو روابط محجوزة.')}
+  <h2>محاولات مرفوضة</h2>
+  ${b.denials.length ? `<div class="list">${b.denials.map((x) => `<div class="item"><span class="kind">${icon(KIND[x.kind][1])}</span><div class="grow"><div>${DENY[x.error] || ''}${x.store ? ` «${esc(x.store)}»` : ''}</div>
+    <div class="meta"><span dir="ltr">${esc(emailToDisplay(x.login || ''))}</span> · <span class="num">${esc(x.phone || '')}</span> · ${ago(Date.parse(x.at))}</div></div>
+    ${x.open ? `<button class="btn" type="button" data-unblock="${Number(x.id)}">السماح</button>` : '<span class="sub">سمحت له</span>'}</div>`).join('')}</div>
+    <p class="note">«السماح» يخلي نفس ${'الرقم أو البريد أو الجهاز'} يفتح متجراً إضافياً واحداً.</p>` : empty('ما كو محاولات مرفوضة.')}`;
+}
+async function refreshBlocks() { const { data } = await sb.rpc('admin_blocks'); if (data) state.blocks = data; renderAdmin(); }
+document.addEventListener('submit', async (e) => {
+  if (e.target.id !== 'banForm') return;
+  e.preventDefault();
+  const val = $('#banVal').value.trim(), days = $('#banDays').value, err = $('#banErr');
+  if (!normId(val)) { err.textContent = 'اكتب رقماً من 11 خانة يبدأ بـ 07 أو بريداً صحيحاً'; err.hidden = false; return; }
+  const { data, error } = await sb.rpc('admin_block', { p_value: normId(val), p_days: days ? Number(days) : null, p_note: $('#banNote').value });
+  if (error || !data || !data.ok) { err.textContent = 'تعذّر الحظر، حاول مرة ثانية'; err.hidden = false; return; }
+  logAdmin('حظر من إنشاء المتاجر', null, `${normId(val)} · ${days ? days + ' يوم' : 'دائم'}`);
+  await refreshBlocks(); toast('تم الحظر');
+});
+
 function adminReferrals() {
   const pend = state.stores.filter((x) => x.refStatus === 'pending');
   const byId = new Map(state.stores.map((x) => [x.id, x]));
@@ -2162,6 +2400,7 @@ function adminStoreSheet(id) {
     sh.querySelector('#aDel').addEventListener('click', () => {
       openSheet(`${sheetHead('حذف المتجر نهائياً')}
         <p>سيُحذف متجر <b>${esc(s.name)}</b> وكل منتجاته وطلباته وصوره وحساب مالكه. لا يمكن التراجع.</p>
+        <p class="sub">بريد المالك ورقمه وجهازه ما يقدرون يفتحون متجراً جديداً لمدة أسبوع. تقدر تزيل الحظر من قسم «الحظر».</p>
         <div class="field"><label for="delConfirm">للتأكيد اكتب رابط المتجر: <b dir="ltr">${esc(s.slug)}</b></label><input class="input" id="delConfirm" dir="ltr" autocapitalize="off" spellcheck="false"></div>
         <div class="actions"><button class="btn" type="button" id="delNo">رجوع</button><button class="btn danger" type="button" id="delYes" disabled>حذف نهائي</button></div>`,
       (sh2) => {
@@ -2185,7 +2424,7 @@ function adminStoreSheet(id) {
           state.stores = state.stores.filter((x) => x.id !== s.id);
           state.users = owner && !owner.isAdmin ? state.users.filter((u) => u.id !== owner.id) : state.users;
           logAdmin('حذف متجر', s, owner ? owner.email : '');
-          closeSheet(); renderAdmin(); toast('حُذف المتجر');
+          closeSheet(); await refreshBlocks(); toast('حُذف المتجر');
         });
       });
     });
@@ -2337,7 +2576,7 @@ function viewHome() {
     </div>
   </div>
 
-  ${validPhone(s.phone || '') ? '' : `<button type="button" class="wa-missing" data-nav="settings">${icon('chat')}<span><b>أضف رقم واتساب متجرك</b><br><span class="sub">حتى تصلك طلبات الزبائن ورسائلهم على رقمك أنت</span></span></button>`}
+  ${validPhone(s.phone || '') ? '' : `<button type="button" class="wa-missing" data-nav="settings" data-settab="store">${icon('chat')}<span><b>أضف رقم واتساب متجرك</b><br><span class="sub">حتى تصلك طلبات الزبائن ورسائلهم على رقمك أنت</span></span></button>`}
   <div class="kpis">
     <div class="kpi"><span class="kpi-i">${icon('cash')}</span><div class="kpi-l">مبيعات ${MONTHS[d.getMonth()]}</div><div class="kpi-v">${money(sales)}</div>${delta(sales, salesPrev)}</div>
     <div class="kpi"><span class="kpi-i">${icon('orders')}</span><div class="kpi-l">طلبات الشهر</div><div class="kpi-v num">${inMonth.length}</div>${delta(inMonth.length, inPrev.length)}</div>
@@ -3077,12 +3316,41 @@ function couponSheet(i) {
     if (share) share.addEventListener('click', () => copyText(`🎁 ${couponText(c)} على متجر ${s.name}\nاكتب الكوبون ${c.code} عند الطلب\n${publicLink(s)}`).then((ok) => toast(ok ? 'نُسخ النص، انشره بصفحاتك' : 'تعذّر النسخ', !ok)));
   });
 }
+const SET_TABS = [['store', 'المتجر'], ['look', 'المظهر'], ['team', 'الفريق والصلاحيات'], ['ship', 'التوصيل'], ['plan', 'الاشتراك'], ['account', 'الحساب']];
+function tabBar(attr, cur, tabs, label) {
+  return `<div class="tabbar" role="group" aria-label="${label}">${tabs.map(([k, l, n]) => `<button type="button" data-${attr}="${k}" aria-pressed="${k === cur}">${l}${n ? `<b class="num">${n}</b>` : ''}</button>`).join('')}</div>`;
+}
+function tabIntoView(root) { const b = $(`${root} .tabbar`), a = b && b.querySelector('[aria-pressed=true]'); if (a) b.scrollLeft += a.getBoundingClientRect().left + a.offsetWidth / 2 - (b.getBoundingClientRect().left + b.offsetWidth / 2); }
 function viewSettings() {
   if (isStaff()) return viewStaffAccount();
   const s = store();
-  return `
-  <h1>إعدادات المتجر</h1>
+  const tab = SET_TABS.some((t) => t[0] === state.setTab) ? state.setTab : 'store';
+  const parts = { store: setStore, look: setLook, team: setTeam, ship: setShip, plan: setPlan, account: setAccount };
+  return `<h1>إعدادات المتجر</h1>${tabBar('settab', tab, SET_TABS, 'أقسام الإعدادات')}${parts[tab](s)}`;
+}
+const setStore = (s) => `
   ${linkCard(s)}
+  <form class="panel" id="settingsForm" novalidate>
+    <div class="field"><label for="setName">اسم المتجر</label><input class="input" id="setName" value="${esc(s.name)}" maxlength="80" required></div>
+    <div class="field"><label for="setTag">وصف قصير يظهر للزبائن</label><input class="input" id="setTag" value="${esc(s.tagline || '')}" maxlength="120"></div>
+    <div class="field"><label for="setPhone">رقم واتساب المتجر</label><input class="input num" id="setPhone" inputmode="tel" placeholder="07XXXXXXXXX" value="${esc(s.phone || '')}" style="text-align:right">
+      <small class="sub">على هذا الرقم تصلك طلبات زبائنك ورسائلهم من صفحة متجرك.</small></div>
+    <div class="group-t">أجرة التوصيل</div>
+    <div class="grid2">
+      <div class="field"><label for="setDelB">التوصيل داخل بغداد</label><input class="input num" id="setDelB" inputmode="numeric" value="${deliveryOf(s, 'بغداد')}" style="text-align:right"></div>
+      <div class="field"><label for="setDelO">التوصيل لباقي المحافظات</label><input class="input num" id="setDelO" inputmode="numeric" value="${deliveryOf(s, '')}" style="text-align:right"></div>
+    </div>
+    <fieldset class="socials-set"><legend>صفحات التواصل <span class="sub">(تظهر بصفحة متجرك، اكتب اسم المستخدم أو الرابط)</span></legend>
+      <div class="grid2">${SOCIALS.map((x) => `<div class="field"><label for="soc-${x.k}">${x.l}</label><input class="input" id="soc-${x.k}" dir="ltr" style="text-align:left" maxlength="180" autocapitalize="off" spellcheck="false" placeholder="${x.k === 'telegram' ? 'username' : '@username'}" value="${esc((s.socials || {})[x.k] || '')}"></div>`).join('')}</div>
+    </fieldset>
+    <div class="group-t">رابط المتجر</div>
+    <div class="field"><label for="setSlug">اسم الرابط (حروف إنجليزية صغيرة وأرقام وشرطة)</label>
+      <div class="row" dir="ltr"><span class="sub" style="white-space:nowrap">${esc(siteBase().replace(/^https?:\/\//, ''))}${/^https?:/.test(siteBase()) ? '' : '#'}</span><input class="input" id="setSlug" maxlength="40" value="${esc(s.slug)}" dir="ltr" autocapitalize="off" spellcheck="false"></div>
+      <small class="sub">إذا غيّرته، الرابط القديم يتوقف وينحجز 30 يوماً: ما تقدر ترجع له لا أنت ولا غيرك خلالها.</small></div>
+    <div id="setErr" class="err" hidden></div>
+    <button class="btn primary block" type="submit">حفظ التغييرات</button>
+  </form>`;
+const setLook = (s) => `
   <div class="panel row" style="margin-bottom:14px">
     <div class="store-mark" style="width:64px;height:64px;border-radius:16px;font-size:26px">${s.logo ? `<img data-img="${esc(s.logo)}" alt="الشعار">` : esc(s.name.trim().charAt(0))}</div>
     <div class="grow"><div>شعار المتجر</div><div class="sub">يظهر في أعلى لوحة التحكم وفي صفحة متجرك</div></div>
@@ -3092,47 +3360,45 @@ function viewSettings() {
     </div>
   </div>
   <div class="panel row" style="margin-bottom:14px">
+    <label class="grow" for="setColor"><div>لون المتجر</div><div class="sub">يتغير بيه لون الأزرار والعناوين</div></label>
+    <input class="input" id="setColor" type="color" value="${esc(s.color)}" style="padding:4px;width:72px">
+  </div>
+  <h2>ثيم صفحة المتجر</h2>
+  <div class="tpick" role="group" aria-label="ثيم صفحة المتجر">${THEMES.map((t) => `<button type="button" class="tcard" data-theme-pick="${t.k}" aria-pressed="${themeOf(s) === t.k}">
+    <span class="tmini" data-t="${t.k}" aria-hidden="true"><i class="tm-h"></i><i class="tm-g"><i></i><i></i><i></i></i></span><b>${t.l}${themeOf(s) === t.k ? icon('check') : ''}</b><small>${t.d}</small></button>`).join('')}</div>
+  <h2>ترتيب المنتجات</h2>
+  <div class="lpick" role="group" aria-label="ترتيب المنتجات">${LAYOUTS.map((t) => `<button type="button" data-layout-pick="${t.k}" aria-pressed="${layoutOf(s) === t.k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">${t.i}</svg>${t.l}</button>`).join('')}</div>
+  <button class="btn primary block" type="button" data-act="open-storefront" style="margin:16px 0 0">شوف متجرك مثل ما يشوفه الزبون</button>
+  <h2>لوحة التحكم</h2>
+  <div class="panel row" style="margin-bottom:14px;flex-wrap:wrap">
+    <div class="grow"><div>الإضاءة</div><div class="sub">على هذا الجهاز فقط</div></div>
+    <div class="row" style="gap:6px">${Object.keys(MODES).map((m) => `<button class="btn ${modeNow() === m ? 'primary' : ''}" type="button" data-mode="${m}" aria-pressed="${modeNow() === m}">${MODES[m]}</button>`).join('')}</div>
+  </div>
+  <div class="panel row" style="margin-bottom:14px">
     <div class="grow"><div>اللغة</div><div class="sub">العربية أو English</div></div>
     <div class="row" style="gap:6px">
       <button class="btn" type="button" data-lang="ar">العربية</button>
       <button class="btn" type="button" data-lang="en">English</button>
     </div>
+  </div>`;
+const ROLE_CAN = {
+  manager: 'كل الأقسام عدا الإعدادات والاشتراك',
+  orders: 'الطلبات والزبائن، بدون التكلفة والأرباح، وما يغيّر الأسعار',
+  inventory: 'المنتجات والمخزن والمشتريات، وما يعدّل الطلبات',
+};
+const setTeam = () => `
+  <h2 style="margin-top:0">شنو يقدر يسوي كل دور؟</h2>
+  <div class="list">
+    <div class="item"><div class="grow"><b>${ROLES.owner.l}</b><div class="meta">كلشي، وهو الوحيد اللي يغيّر الإعدادات والاشتراك والموظفين</div></div></div>
+    ${STAFF_ROLES.map((r) => `<div class="item"><div class="grow"><b>${ROLES[r].l}</b><div class="meta">${ROLE_CAN[r]}</div></div><button class="btn" type="button" data-preview-role="${r}">معاينة</button></div>`).join('')}
   </div>
-  <form class="panel" id="settingsForm" novalidate>
-    <div class="field"><label for="setName">اسم المتجر</label><input class="input" id="setName" value="${esc(s.name)}" maxlength="80" required></div>
-    <div class="field"><label for="setTag">وصف قصير يظهر للزبائن</label><input class="input" id="setTag" value="${esc(s.tagline || '')}" maxlength="120"></div>
-    <div class="field"><label for="setPhone">رقم واتساب المتجر</label><input class="input num" id="setPhone" inputmode="tel" placeholder="07XXXXXXXXX" value="${esc(s.phone || '')}" style="text-align:right">
-      <small class="sub">على هذا الرقم تصلك طلبات زبائنك ورسائلهم من صفحة متجرك.</small></div>
-    <div class="grid2">
-      <div class="field"><label for="setColor">لون المتجر</label><input class="input" id="setColor" type="color" value="${esc(s.color)}" style="padding:4px"></div>
-    </div>
-    <div class="grid2">
-      <div class="field"><label for="setDelB">التوصيل داخل بغداد</label><input class="input num" id="setDelB" inputmode="numeric" value="${deliveryOf(s, 'بغداد')}" style="text-align:right"></div>
-      <div class="field"><label for="setDelO">التوصيل لباقي المحافظات</label><input class="input num" id="setDelO" inputmode="numeric" value="${deliveryOf(s, '')}" style="text-align:right"></div>
-    </div>
-    <fieldset class="socials-set"><legend>صفحات التواصل <span class="sub">(تظهر بصفحة متجرك، اكتب اسم المستخدم أو الرابط)</span></legend>
-      <div class="grid2">${SOCIALS.map((x) => `<div class="field"><label for="soc-${x.k}">${x.l}</label><input class="input" id="soc-${x.k}" dir="ltr" style="text-align:left" maxlength="180" autocapitalize="off" spellcheck="false" placeholder="${x.k === 'telegram' ? 'username' : '@username'}" value="${esc((s.socials || {})[x.k] || '')}"></div>`).join('')}</div>
-    </fieldset>
-    <div class="field"><label for="setSlug">اسم الرابط (حروف إنجليزية صغيرة وأرقام وشرطة)</label>
-      <div class="row" dir="ltr"><span class="sub" style="white-space:nowrap">${esc(siteBase().replace(/^https?:\/\//, ''))}${/^https?:/.test(siteBase()) ? '' : '#'}</span><input class="input" id="setSlug" maxlength="40" value="${esc(s.slug)}" dir="ltr" autocapitalize="off" spellcheck="false"></div>
-      <small class="sub">إذا غيّرته، الرابط القديم يتوقف عن العمل.</small></div>
-    <div id="setErr" class="err" hidden></div>
-    <button class="btn primary block" type="submit">حفظ التغييرات</button>
-  </form>
-
-  <h2>شركة التوصيل</h2>
-  <div class="panel" id="wsBox"><span class="sub">جارِ التحميل…</span></div>
-
-  <h2>كلمة المرور</h2>
-  <form class="panel" id="chgPwForm" novalidate>
-    <div class="field"><label for="cNew">كلمة المرور الجديدة</label><input class="input" id="cNew" type="password" autocomplete="new-password" dir="ltr" style="text-align:left"></div>
-    <div class="field"><label for="cNew2">أعد كتابة كلمة المرور</label><input class="input" id="cNew2" type="password" autocomplete="new-password" dir="ltr" style="text-align:left"></div>
-    <small class="sub">8 أحرف على الأقل، وبيها حروف وأرقام.</small>
-    <div id="cErr" class="err" hidden></div>
-    <button class="btn block" type="submit" id="cSubmit" style="margin-top:10px">حفظ كلمة المرور الجديدة</button>
-  </form>
-
-  <h2>الاشتراك</h2>
+  <h2>الموظفون</h2>
+  <div class="panel" id="staffBox"><span class="sub">جارِ التحميل…</span></div>`;
+const setShip = () => `
+  <h2 style="margin-top:0">شركة التوصيل</h2>
+  <div class="panel" id="wsBox"><span class="sub">جارِ التحميل…</span></div>`;
+const setPlan = (s) => `
+  <h2 style="margin-top:0">الاشتراك</h2>
   <div class="panel">
     <div class="spread"><div>اشتراكك: ${planBadge(s)} <span class="tier-chip ${isPro(s) ? 'pro' : ''}">${isPro(s) ? 'برو' : 'عادي'}</span></div>${s.planEnds && planOf(s) !== 'free' ? `<span class="sub">${planOf(s) === 'expired' ? `انتهى في ${dateText(s.planEnds)}` : `باقي <b class="num">${daysLeft(s)}</b> يوماً · حتى ${dateText(s.planEnds)}`}</span>` : ''}</div>
     ${planOf(s) === 'free' ? '<p class="sub" style="margin-bottom:0">خطة مجانية دائمة.</p>' : `<p class="sub" style="margin:8px 0 12px">اختر اشتراكك وراسلنا على واتساب، نفعّله لك مباشرة.</p>${priceCards(s)}
@@ -3145,16 +3411,19 @@ function viewSettings() {
     <div id="redeemMsg" class="err" hidden style="margin:8px 0 0"></div>
   </form>` : ''}
 
-  ${s.refCode ? `<h2>ادعُ أصحاب المتاجر واحصل على شهر مجاني</h2>${inviteCard(s)}` : ''}
-
-  <h2>الموظفون</h2>
-  <div class="panel" id="staffBox"><span class="sub">جارِ التحميل…</span></div>
-  <p class="sub">تقدر تشوف شنو يشوف كل موظف من قائمة الأدوار بأعلى الصفحة.</p>
-
-  <h2>الحساب</h2>
+  ${s.refCode ? `<h2>ادعُ أصحاب المتاجر واحصل على شهر مجاني</h2>${inviteCard(s)}` : ''}`;
+const setAccount = () => `
+  <h2 style="margin-top:0">الحساب</h2>
   <div class="panel spread"><div><div>${esc(currentUser().name)}</div><div class="sub" dir="ltr" style="text-align:right">${esc(currentUser().email)}</div></div>
-    <button class="btn danger" type="button" data-act="logout">تسجيل الخروج</button></div>`;
-}
+    <button class="btn danger" type="button" data-act="logout">تسجيل الخروج</button></div>
+  <h2>كلمة المرور</h2>
+  <form class="panel" id="chgPwForm" novalidate>
+    <div class="field"><label for="cNew">كلمة المرور الجديدة</label><input class="input" id="cNew" type="password" autocomplete="new-password" dir="ltr" style="text-align:left"></div>
+    <div class="field"><label for="cNew2">أعد كتابة كلمة المرور</label><input class="input" id="cNew2" type="password" autocomplete="new-password" dir="ltr" style="text-align:left"></div>
+    <small class="sub">8 أحرف على الأقل، وبيها حروف وأرقام.</small>
+    <div id="cErr" class="err" hidden></div>
+    <button class="btn block" type="submit" id="cSubmit" style="margin-top:10px">حفظ كلمة المرور الجديدة</button>
+  </form>`;
 
 /* ---------------- sheets ---------------- */
 function orderSheet(id) {
@@ -3518,8 +3787,6 @@ function expenseSheet() {
 let sfStore = null;   // the store whose public page is open
 let sfPublic = false; // true when opened from a public /s/slug link (no login)
 let cart = [];        // [{ pid, vid, qty }] kept per store in this browser
-const lsGet = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
-const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } };
 const cartKey = () => `rawaj-cart-${sfStore ? sfStore.slug : ''}`;
 // Product discount: a percentage (0-90) taken off every option's price.
 const discOf = (p) => Math.min(90, Math.max(0, Math.round(Number(p && p.discount) || 0)));
@@ -3574,6 +3841,9 @@ function openStorefront(target, isPublic) {
   sfStore = s; sfPublic = !!isPublic;
   if (changed) cart = lsGet(cartKey(), []).filter((c) => c && c.pid && c.vid && c.qty > 0);
   if (s.color) document.documentElement.style.setProperty('--brand', safeColor(s.color));
+  document.body.dataset.sft = themeOf(s);
+  $('#storefront').dataset.layout = layoutOf(s);
+  if (themeOf(s) === 'luxe' && !$('#amiri')) { const l = document.createElement('link'); l.id = 'amiri'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap'; document.head.append(l); }
   renderStorefront();
   $('#storefront').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -3598,7 +3868,7 @@ function renderStorefront() {
   const cats = Array.from(groups.keys());
   const phone = s.phone && validPhone(s.phone) ? normPhone(s.phone) : '';
   const card = (p) => `<article class="sf-card" data-q="${esc(`${p.name} ${p.category || ''} ${p.desc || ''}`.toLowerCase())}">
-      <button type="button" class="sf-card-hit" data-sfp="${esc(p.id)}" aria-label="${esc(p.name)}">${tile(p, 'pic')}</button>
+      <div class="sf-card-media">${discOf(p) ? `<span class="sf-off">خصم <span class="num">${discOf(p)}%</span></span>` : ''}<button type="button" class="sf-card-hit" data-sfp="${esc(p.id)}" aria-label="${esc(p.name)}">${tile(p, 'pic')}</button></div>
       <div class="sf-card-body"><button type="button" class="sf-card-name" data-sfp="${esc(p.id)}">${esc(p.name)}</button>
         <div class="sf-card-row"><span class="sf-card-price">${priceHtml(p)}</span>
           <button type="button" class="sf-add" data-sfadd="${esc(p.id)}" aria-label="أضف ${esc(p.name)} إلى السلة">${icon('plus')}</button></div></div></article>`;
@@ -3620,7 +3890,7 @@ function renderStorefront() {
         ${(() => { const so = s.socials || {}; const list = SOCIALS.filter((x) => typeof so[x.k] === 'string' && /^https:\/\//.test(so[x.k])); return list.length ? `<div class="sf-socials">${list.map((x) => `<a class="sf-soc" href="${esc(so[x.k])}" target="_blank" rel="noopener noreferrer">${icon('link')} ${x.l}</a>`).join('')}</div>` : ''; })()}
       </section>
       ${all.length > 6 ? `<div class="sf-search">${icon('search')}<input id="sfSearch" type="search" placeholder="ابحث عن منتج" aria-label="ابحث عن منتج" autocomplete="off"></div>` : ''}
-      ${cats.length > 1 ? `<section class="sf-cats" aria-label="تسوّق حسب القسم"><div class="sf-cats-head">تسوّق حسب القسم</div>
+      ${cats.length > 2 ? `<section class="sf-cats" aria-label="تسوّق حسب القسم"><div class="sf-cats-head">تسوّق حسب القسم</div>
         <div class="sf-cats-row">${cats.map((c, i) => { const g = groups.get(c); const p = g.find((x) => x.images && x.images[0]) || g[0];
           return `<button type="button" class="sf-cat" data-sfjump="${esc(i)}">${tile(p, 'pic sf-cat-pic')}<span class="sf-cat-n">${esc(c)}</span><small><span class="num">${g.length}</span> منتج</small></button>`; }).join('')}</div></section>` : ''}
       ${cats.length > 1 ? `<nav class="sf-tabs" aria-label="الأقسام">${cats.map((c, i) => `<button type="button" data-sfjump="${esc(i)}" aria-current="${i === 0}">${esc(c)}<span class="num">${groups.get(c).length}</span></button>`).join('')}</nav>` : ''}
@@ -3693,6 +3963,7 @@ function closeStorefront() {
   closeSheet();
   document.body.style.overflow = '';
   sfStore = null; sfPublic = false;
+  delete document.body.dataset.sft;
   if (slugFromLocation()) history.replaceState(null, '', location.href.split('#')[0].split('?')[0]);
   render();
 }
@@ -4296,7 +4567,7 @@ async function fillStaff(s) {
         <select class="input" data-staff-role="${esc(m.user_id)}" aria-label="صلاحية ${esc(m.name || '')}" style="width:auto">${STAFF_ROLES.map((r) => `<option value="${r}"${m.role === r ? ' selected' : ''}>${ROLES[r].l}</option>`).join('')}</select>
         <button class="btn danger" type="button" data-staff-del="${esc(m.user_id)}" style="min-height:34px;padding:4px 12px">حذف</button>
       </div>`).join('') : '<p class="sub" style="margin:0">ما عندك موظفين بعد.</p>'}
-    <p class="sub" style="margin-bottom:0"><b>${ROLES.manager.l}:</b> كلشي عدا الإعدادات. <b>${ROLES.orders.l}:</b> الطلبات والزبائن، بدون التكلفة والأرباح. <b>${ROLES.inventory.l}:</b> المنتجات والمخزن.</p>`;
+`;
   b.querySelector('#staffCopy').addEventListener('click', async () => toast((await copyText(url)) ? 'نُسخ رابط الموظفين' : 'تعذّر النسخ، انسخه يدوياً'));
   b.querySelector('#staffReset').addEventListener('click', async () => {
     const ok = await confirmSheet('تغيير رابط الموظفين', 'الرابط القديم يتوقف، واللي ما انضموا بعد يحتاجون الرابط الجديد. الموظفون الحاليون يبقون.', 'تغيير الرابط', true);
@@ -4371,9 +4642,28 @@ document.addEventListener('click', (e) => {
     });
     return;
   }
+  if (t.dataset.settab && !t.dataset.nav) { state.setTab = t.dataset.settab; saveUI(); render(); window.scrollTo(0, 0); return; }
+  if (t.dataset.adtab) { state.adTab = t.dataset.adtab; saveUI(); renderAdmin(); window.scrollTo(0, 0); return; }
+  if (t.dataset.themePick || t.dataset.layoutPick) {
+    const s = store();
+    if (t.dataset.themePick) s.theme = t.dataset.themePick; else s.layout = t.dataset.layoutPick;
+    save(); render(); toast('تغيّر شكل متجرك'); return;
+  }
+  if (t.dataset.mode) { lsSet('rawaj-mode', t.dataset.mode); applyMode(); render(); return; }
+  if (t.dataset.previewRole) { state.role = t.dataset.previewRole; go('home'); toast(`هذا اللي يشوفه ${ROLES[state.role].l}. ارجع من القائمة بأعلى الصفحة`); return; }
+  if (t.dataset.unblock || t.dataset.unslug) {
+    t.disabled = true;
+    const p = t.dataset.unblock ? sb.rpc('admin_release', { p_id: Number(t.dataset.unblock) }) : sb.rpc('admin_release_slug', { p_slug: t.dataset.unslug });
+    p.then(async ({ data, error }) => {
+      if (error || !data || !data.ok) { toast('تعذّر الحفظ', true); t.disabled = false; return; }
+      logAdmin(t.dataset.unblock ? 'إزالة حظر' : 'إتاحة رابط محجوز', null, t.dataset.unslug || '');
+      await refreshBlocks(); toast(t.dataset.unblock ? 'انزال الحظر' : 'صار الرابط متاحاً');
+    });
+    return;
+  }
   if (t.dataset.af) { state.af = t.dataset.af; state.aLimit = 50; save(); renderAdmin(); return; }
   if (t.dataset.tab) { authTab = t.dataset.tab; renderAuth(); window.scrollTo(0, 0); return; }
-  if (t.dataset.nav) { closeSheet(); go(t.dataset.nav); return; }
+  if (t.dataset.nav) { closeSheet(); if (t.dataset.settab) state.setTab = t.dataset.settab; go(t.dataset.nav); return; }
   if (t.dataset.filter) {
     state.orderFilter = t.dataset.filter; state.q = '';
     if (state.view !== 'orders') { state.view = 'orders'; }
@@ -4461,6 +4751,7 @@ document.addEventListener('input', (e) => {
   if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) { /* type=search */ } }
 });
 document.addEventListener('change', async (e) => {
+  if (e.target.id === 'setColor') { const s = store(); s.color = safeColor(e.target.value); save(); render(); toast('تغيّر لون متجرك'); }
   if (e.target.id === 'monthSel') { state.month = e.target.value; save(); render(); }
   if (e.target.id === 'logoFile' && e.target.files.length) {
     const s = store();
@@ -4560,14 +4851,19 @@ document.addEventListener('submit', async (e) => {
   if (!/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(slug)) { errEl.textContent = 'اسم الرابط من حرف واحد إلى 40 حرفاً إنجليزياً صغيراً أو رقماً أو شرطة، ولا يبدأ أو ينتهي بشرطة'; errEl.hidden = false; return; }
   if (RESERVED.has(slug)) { errEl.textContent = 'اسم الرابط محجوز، اختر اسماً آخر'; errEl.hidden = false; return; }
   if (slug !== s.slug) {
-    const { data: free, error } = await sb.rpc('slug_available', { p_slug: slug });
+    const { data: free, error } = await sb.rpc('slug_state', { p_slug: slug });
     if (error) { errEl.textContent = 'تعذّر التحقق من الرابط، تحقق من الإنترنت'; errEl.hidden = false; return; }
-    if (!free) { errEl.textContent = 'اسم الرابط مستخدم، اختر اسماً آخر'; errEl.hidden = false; return; }
+    if (free.state !== 'free') { errEl.textContent = free.state === 'held' ? `هذا الرابط محجوز حتى ${dateText(Date.parse(free.until))} لأنه تغيّر قريباً، اختر رابطاً غيره` : 'اسم الرابط مستخدم، اختر اسماً آخر'; errEl.hidden = false; return; }
+    const yes = await confirmSheet('تغيير رابط المتجر', `الرابط القديم «${s.slug}» يتوقف مباشرة وينحجز 30 يوماً، وما تقدر ترجع له خلالها. الزبائن اللي عندهم الرابط القديم ما يوصلون لمتجرك.`, 'غيّر الرابط', true);
+    if (!yes || store() !== s) return;
   }
   s.slug = slug;
-  s.name = name; s.tagline = $('#setTag').value.trim(); s.phone = phone ? normPhone(phone) : ''; s.color = $('#setColor').value;
+  s.name = name; s.tagline = $('#setTag').value.trim(); s.phone = phone ? normPhone(phone) : '';
   s.deliveryBaghdad = delB; s.deliveryOther = delO; s.socials = socials;
-  save(); render(); toast('حُفظت التغييرات');
+  saveUI(); render();
+  saveRefused = false;
+  await syncNow();
+  if (!saveRefused && !hasPending()) toast('حُفظت التغييرات');
 });
 
 const REDEEM_ERRORS = { BAD_CODE: 'الرمز غير صحيح، تأكد منه وحاول مرة ثانية', USED_CODE: 'هذا الرمز مستخدم من قبل', TOO_MANY_TRIES: 'محاولات خاطئة كثيرة. حاول بعد ساعة', NO_STORE: 'ما عندك متجر', NOT_SIGNED_IN: 'سجّل الدخول أولاً' };
@@ -4678,6 +4974,7 @@ async function supAsk(q) {
   $('#supMsgs').addEventListener('click', (e) => { const c = e.target.closest('[data-sup]'); if (c) supAsk(c.dataset.sup); });
 })();
 (async function boot() {
+  applyMode();
   loadUI();
   renderLoading();
   const pub = routePublic(); // a customer opening a store link sees the store right away
@@ -4940,6 +5237,11 @@ async function supAsk(q) {
     "بلا طلبات خلال 30 يوماً": "No orders in 30 days", "تصفية المتاجر": "Filter stores", "تصفية المخزون": "Filter inventory", "تصفية حسب الحالة": "Filter by status",
     "متاجر": "Stores", "تظهر": "Show", "تظهر بصفحة متجرك": "Shown on your store page", "يظهر في أعلى لوحة التحكم وفي صفحة متجرك": "Shows at the top of the dashboard and on your store page",
     "نسخة عادي:": "Basic plan copy:", "نوع الخصم ": "Discount type ", "مرتجع": "Returned", "مرتجع و": "Returned and ", "مرتجع و ": "Returned and ",
+    "المتجر": "Store", "المظهر": "Appearance", "الفريق والصلاحيات": "Team & permissions", "التوصيل": "Delivery", "الاشتراك": "Subscription", "الحساب": "Account",
+    "ثيم صفحة المتجر": "Store page theme", "ترتيب المنتجات": "Product layout", "لون المتجر": "Store color", "كلاسيك": "Classic", "هادئ": "Minimal", "دافئ": "Warm", "جريء": "Bold", "أنيق": "Elegant", "ليلي": "Night",
+    "الشكل الأساسي، يناسب كل المتاجر": "The standard look, fits any store", "أبيض ونظيف، الصورة أولاً": "White and clean, photo first", "ألوان ترابية وزوايا ناعمة": "Earthy colors, soft corners", "حدود سوداء وألوان قوية": "Black borders, strong colors", "خط كلاسيكي، للعطور والمجوهرات": "Classic type, for perfume and jewelry", "خلفية داكنة فخمة": "Rich dark background",
+    "شبكة": "Grid", "قائمة": "List", "صور كبيرة": "Large photos", "شوف متجرك مثل ما يشوفه الزبون": "See your store as customers do", "لوحة التحكم": "Dashboard", "الإضاءة": "Light mode", "على هذا الجهاز فقط": "On this device only", "تلقائي": "Auto", "فاتح": "Light", "داكن": "Dark",
+    "رقم هاتف المتجر (واتساب)": "Store phone (WhatsApp)", "توصلك عليه طلبات الزبائن. كل رقم يفتح متجراً واحداً.": "Customer orders arrive here. Each number can open one store.", "معاينة": "Preview", "أجرة التوصيل": "Delivery fee", "رابط المتجر": "Store link",
     "تم الإرسال": "Sent", "تم الحفظ": "Saved", "تم": "Done", "نجح": "Success", "تحديث البيانات": "Update data"
   };
   const KEYS = Object.keys(DICT).sort((a, b) => b.length - a.length);
