@@ -129,6 +129,13 @@ h2{font-size:16px;font-weight:600;margin:24px 0 10px}
 .list{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
 .item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:none;width:100%;text-align:start}
 .item:last-child{border-bottom:0}
+.item-wa{display:flex;align-items:center;border-bottom:1px solid var(--line);padding-inline-end:12px}
+.item-wa:last-child{border-bottom:0}
+.item-wa .item{border-bottom:0;flex:1;min-width:0}
+.item-wa .item .row{flex-wrap:wrap}
+.item-wa .item .row .trunc{max-width:100%}
+.btn.wa-btn{color:#12803f;border-color:#12803f66}
+.item-wa .btn.wa-btn{flex:none;width:44px;height:44px;padding:0;border-radius:50%}
 button.item:hover{background:var(--sunk)}
 .item .meta{font-size:12.5px;color:var(--muted)}
 .item svg{width:22px;height:22px;flex:none}
@@ -1482,6 +1489,23 @@ async function loadAccount(user) {
   }
   if (me.isAdmin) await loadAdminData();
 }
+// The store's WhatsApp number, or the owner's sign-in number when the store has none. '' = no number.
+function ownerPhone(s, owner) {
+  const p = [s.phone, owner && owner.email].find((x) => validPhone(x || ''));
+  return p ? normPhone(p) : '';
+}
+const waTo = (phone, text) => `https://wa.me/964${phone.slice(1)}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+// Ready messages the platform admin can send to a store owner.
+function ownerMessages(s, owner) {
+  const hi = `هلا${owner && owner.name ? ' ' + owner.name : ''}، وياك إدارة رواج بخصوص متجرك «${s.name}».`;
+  const left = s.planEnds ? Math.ceil((s.planEnds - Date.now()) / DAY) : null;
+  const out = [['hello', 'رسالة ترحيب', `${hi} حبينا نطمئن عليك، إذا تحتاج أي مساعدة بالمتجر إحنا بالخدمة.`]];
+  if (planOf(s) === 'expired') out.unshift(['renew', 'تذكير بالتجديد', `${hi} اشتراكك انتهى بتاريخ ${dateText(s.planEnds)}. جدّده حتى يرجع متجرك يشتغل بكل الميزات.`]);
+  else if (planOf(s) !== 'free' && left !== null && left <= 7) out.unshift(['renew', 'قرب انتهاء الاشتراك', `${hi} اشتراكك ينتهي بتاريخ ${dateText(s.planEnds)}. جدّده قبل هذا التاريخ حتى يستمر متجرك بكل الميزات.`]);
+  if (!s.products.length) out.push(['empty', 'مساعدة بإضافة المنتجات', `${hi} شفنا متجرك بعده بدون منتجات. تحب نساعدك تضيف أول منتج؟`]);
+  out.push(['blank', 'بدون نص جاهز', '']);
+  return out;
+}
 async function loadAdminData() {
   const me = currentUser();
   const [st, pr, au, cd, bl] = await Promise.all([
@@ -2245,7 +2269,7 @@ function renderAdmin() {
   let list = all.filter(filters[f]);
   if (q) list = list.filter((s) => {
     const o = owners.get(s.id);
-    return s.name.toLowerCase().includes(q) || s.slug.includes(q) || (o && (o.name.toLowerCase().includes(q) || o.email.includes(q)));
+    return s.name.toLowerCase().includes(q) || s.slug.includes(q) || (o && (o.name.toLowerCase().includes(q) || o.email.includes(q))) || (/^\+?[0-9٠-٩\s-]{4,}$/.test(q) && ownerPhone(s, o).includes(normPhone(q)));
   });
   list = list.slice().sort((a, b) => b.createdAt - a.createdAt);
   const limit = state.aLimit || 50;
@@ -2274,18 +2298,18 @@ function renderAdmin() {
         ${validPhone(x.phone || '') ? `<a class="btn" href="https://wa.me/964${normPhone(x.phone).slice(1)}?text=${encodeURIComponent(`مرحباً، اشتراك متجر «${x.name}» على رواج انتهى قبل ${daysSince(x.planEnds)} يوم. جدّده حتى يرجع متجرك يشتغل بكل الميزات.`)}" target="_blank" rel="noopener">${icon('chat')} تذكير</a>` : ''}
         <button class="btn" type="button" data-astore="${esc(x.id)}">إدارة</button></div>`).join('')}</div>` : ''; })()}`}
     ${tab !== 'stores' ? '' : `
-    <div class="search">${icon('search')}<input class="input" id="aq" type="search" placeholder="اسم المتجر، الرابط، اسم المالك أو بريده" value="${esc(state.aq || '')}" aria-label="بحث في المتاجر"></div>
+    <div class="search">${icon('search')}<input class="input" id="aq" type="search" placeholder="اسم المتجر، الرابط، اسم المالك أو بريده أو رقمه" value="${esc(state.aq || '')}" aria-label="بحث في المتاجر"></div>
     <div class="chips" role="group" aria-label="تصفية المتاجر">
       ${Object.keys(filters).map((k) => `<button class="chip" type="button" data-af="${esc(k)}" aria-pressed="${f === k}">${labels[k]}<b class="num">${counts[k]}</b></button>`).join('')}
     </div>
     ${list.length ? `<div class="list">${list.slice(0, limit).map((s) => {
-      const o = owners.get(s.id);
-      return `<button class="item" type="button" data-astore="${esc(s.id)}">
+      const o = owners.get(s.id), wa = ownerPhone(s, o);
+      return `<div class="item-wa"><button class="item" type="button" data-astore="${esc(s.id)}">
         <div class="thumb" style="background:${safeColor(s.color)}">${s.logo ? `<img data-img="${esc(s.logo)}" alt="">` : esc(s.name.trim().charAt(0))}</div>
         <div class="grow"><div class="row" style="gap:6px"><span class="trunc">${esc(s.name)}</span>${planBadge(s)}${statusOf(s) === 'suspended' ? '<span class="st-susp">معلّق</span>' : ''}${planOf(s) === 'expired' ? `<span class="exp-days">منتهي منذ <b class="num">${daysSince(s.planEnds)}</b> يوم</span>` : ''}</div>
           <div class="meta trunc">${o ? esc(o.name) + ' · <span dir="ltr">' + esc(o.email) + '</span>' : 'بلا مالك'}</div></div>
         <div style="text-align:left" class="meta"><div><span class="num">${s.products.length}</span> منتج</div><div><span class="num">${s.orders.length}</span> طلب</div></div>
-      </button>`;
+      </button>${wa ? `<a class="btn wa-btn" href="${waTo(wa)}" target="_blank" rel="noopener" aria-label="مراسلة صاحب المتجر على واتساب" title="واتساب">${icon('chat')}</a>` : ''}</div>`;
     }).join('')}</div>
     ${list.length > limit ? `<button class="btn block" type="button" data-act="admin-more" style="margin-top:10px">عرض المزيد (${list.length - limit} متبقي)</button>` : ''}`
     : '<div class="list"><div class="empty">لا توجد متاجر تطابق البحث.</div></div>'}
@@ -2398,11 +2422,13 @@ function adminStoreSheet(id) {
   const sales = s.orders.filter((o) => o.status === 'delivered' && monthKey(statusAt(o, 'delivered')) === mk).reduce((t, o) => t + Math.max(0, orderSubtotal(o) - o.discount), 0);
   const last = s.orders.reduce((m, o) => Math.max(m, o.createdAt), 0);
   const susp = statusOf(s) === 'suspended';
+  const wa = ownerPhone(s, owner), msgs = ownerMessages(s, owner);
   openSheet(`${sheetHead(esc(s.name))}
     <dl class="kv">
       <dt>الحالة</dt><dd>${susp ? '<span class="st-susp">معلّق</span>' : 'نشط'}</dd>
       <dt>الخطة</dt><dd>${planBadge(s)} ${s.planEnds && planOf(s) !== 'free' ? `<span class="sub">حتى ${dateText(s.planEnds)}</span>` : ''}</dd>
       <dt>المالك</dt><dd>${owner ? `${esc(owner.name)}<br><span dir="ltr">${esc(owner.email)}</span>` : '—'}</dd>
+      <dt>واتساب</dt><dd>${wa ? `<span class="num" dir="ltr">${esc(wa)}</span>` : '<span class="sub">ما مضاف رقم</span>'}</dd>
       <dt>الرابط</dt><dd dir="ltr" style="text-align:right">${esc(shortLink(s))}</dd>
       <dt>أُنشئ</dt><dd>${dateText(s.createdAt)}</dd>
       ${s.referredBy ? `<dt>الدعوة</dt><dd>${{ pending: 'بانتظار التحقق', approved: 'مقبولة', rejected: 'مرفوضة' }[s.refStatus] || ''}${s.socialUrl ? `<br><a href="${esc(s.socialUrl)}" target="_blank" rel="noopener noreferrer" dir="ltr">${esc(s.socialUrl)}</a>` : ''}</dd>` : ''}
@@ -2411,6 +2437,10 @@ function adminStoreSheet(id) {
       <dt>الطلبات</dt><dd><span class="num">${s.orders.length}</span>${last ? ` · آخر طلب ${ago(last)}` : ''}</dd>
       <dt>مبيعات الشهر</dt><dd>${money(sales)}</dd>
     </dl>
+    ${wa ? `<div class="field"><label for="aWaMsg">مراسلة صاحب المتجر</label>
+      <select class="input" id="aWaMsg">${msgs.map((m) => `<option value="${m[0]}">${m[1]}</option>`).join('')}</select>
+      <div class="actions" style="margin-top:8px"><a class="btn wa-btn" id="aWa" href="${esc(waTo(wa, msgs[0][2]))}" target="_blank" rel="noopener">${icon('chat')} فتح واتساب</a>
+      <a class="btn" href="tel:${esc(wa)}">${icon('phone')} اتصال</a></div></div>` : ''}
     <div class="field"><label for="aPlan">تغيير الخطة</label>
       <div class="row"><select class="input grow" id="aPlan">${['monthly', 'yearly', 'pro_monthly', 'pro_yearly', 'super_monthly', 'super_yearly', 'trial', 'free'].map((k) => `<option value="${k}" ${(s.plan || 'trial') === k ? 'selected' : ''}>${PLANS[k].l}${PLANS[k].price ? ` — ${PLANS[k].price.toLocaleString('en-US')} د.ع` : ''}${PLANS[k].days ? ` (${PLANS[k].days} يوماً)` : ''}</option>`).join('')}</select>
       <button class="btn primary" type="button" id="aPlanBtn">تفعيل</button></div>
@@ -2426,6 +2456,8 @@ function adminStoreSheet(id) {
     </div>
     <div class="actions"><button class="btn danger" type="button" id="aDel">حذف المتجر نهائياً</button></div>`,
   (sh) => {
+    const waSel = sh.querySelector('#aWaMsg');
+    if (waSel) waSel.addEventListener('change', () => { sh.querySelector('#aWa').href = waTo(wa, msgs.find((m) => m[0] === waSel.value)[2]); });
     sh.querySelector('#aPlanBtn').addEventListener('click', async (ev) => {
       const pl = sh.querySelector('#aPlan').value;
       // Renewal adds 30 days after the current end if it hasn't passed yet.
@@ -5120,6 +5152,7 @@ async function supAsk(q) {
     "دخول أصحاب المتاجر": "Store owner sign-in", "دخول لإدارة متجر": "Sign in to manage a store", "عندي حساب، أريد تسجيل الدخول": "I have an account, sign in",
     "إنشاء الحساب والمتجر": "Create account & store", "إنشاء المتجر": "Create store", "إنشاء متجر جديد": "Create a new store", "أنشئ متجرك": "Create your store",
     "أنشئ متجرك خلال دقيقة": "Create your store in a minute", "سوّي متجرك أونلاين على رواج: طلبات ومخزن وأرباح ورابط لمتجرك، وأول شهر مجاني": "Build your online store on Rawaj: orders, warehouse, profit and a store link, with the first month free",
+    "مراسلة صاحب المتجر": "Message the store owner", "فتح واتساب": "Open WhatsApp", "ما مضاف رقم": "No number added", "رسالة ترحيب": "Welcome message", "تذكير بالتجديد": "Renewal reminder", "قرب انتهاء الاشتراك": "Subscription ending soon", "مساعدة بإضافة المنتجات": "Help adding products", "بدون نص جاهز": "No ready text", "مراسلة صاحب المتجر على واتساب": "Message the store owner on WhatsApp", "اسم المتجر، الرابط، اسم المالك أو بريده أو رقمه": "Store name, link, owner name, email or number",
     "نسيت كلمة المرور؟": "Forgot password?", "استعادة كلمة المرور": "Reset password", "كلمة المرور": "Password", "كلمة المرور الجديدة": "New password",
     "أعد كتابة كلمة المرور": "Re-enter password", "كلمة المرور المؤقتة": "Temporary password", "كلمة مرور مؤقتة": "Temporary password", "كلمة مرور مؤقتة للمالك": "Temporary password for the owner",
     "إنشاء كلمة مؤقتة": "Create temporary password", "حفظ كلمة المرور": "Save password", "حفظ كلمة المرور الجديدة": "Save new password", "تغيير كلمة المرور": "Change password",
